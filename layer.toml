@@ -1,6 +1,6 @@
 [layer]
 name = "typecraft"
-version = "0.1.0"
+version = "0.1.1"
 description = "Art direction, typography, diagrams and honest figures in copyable Unicode text."
 
 [requires.bins]

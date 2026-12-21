@@ -1,16 +1,30 @@
 ---
 name: typecraft
 description: >-
-  Format LinkedIn posts, newsletters and messages as copyable Unicode plain
-  text. Use for typography, bullets, dot points, arrows, charts, maths, diagrams,
+  Use when asked for Typecraft or to typeset LinkedIn posts, newsletters or
+  messages as copyable Unicode plain text. Use for typography, bullets,
+  dot points, arrows, charts, maths, diagrams,
   text art, tables and finding a personal editorial style.
 ---
 # Unicode Typecraft
 
-Find the one thing worth seeing first. Imagine a small independent magazine set in
-a text field. Give the reader a path through it. If the strongest line deserves
-silence around it, leave the space. If a number matters, give the eye a comparison.
-Use density, rhythm and contrast. Leave emoji and invisible spacing tricks out.
+**Asking for Typecraft is the request for visual treatment.** When composing
+or formatting, make the craft visible in the copy you hand back. No second
+request for styling is needed. Honour an explicit request for plain text.
+
+1. Read for the point. Choose a little typography that carries meaning, such
+   as one line in emphasis, an attached note, a list of peers or a figure.
+   For a short piece a single well-placed accent may be enough. Leave the
+   body quiet. Avoid emoji and invisible padding.
+2. Run `khudi run typecraft --typeset --check` with semantic blocks on stdin.
+   An array of ordinary strings is a passthrough. Mark the actual words to
+   treat, for example `[{"emphasis":"Doors open at dusk."},"Bring a torch."]`.
+   If lettering would damage a name or script, try brackets, a rule or a
+   useful mark beside it. See [block examples](blocks.md).
+3. Inspect stdout and deliver that treatment. Paragraph breaks and smart
+   quotes alone are insufficient. If the check fails, revise the blocks.
+   If the tool is unavailable, typeset by hand and say so outside the copy.
+   For requested plain output use `--layout plain` without `--typeset`.
 
 ## Working with the author
 
@@ -33,10 +47,7 @@ single element. Never turn a trial into their default.
 
 ## A post ready to paste
 
-When the author asks for a visual treatment, show it in the actual draft.
-Try a change of pace, an ink accent or a small figure. Choose what helps
-the reader see the point. Keep the author's words readable on their own.
-For a feed, deliver literal characters with natural line breaks. Leave out
+Deliver literal characters with natural line breaks. Leave out
 Markdown fences and asterisks. Keep each alternative in its own copyable
 block. For formatting only, compare the result with the supplied text,
 including the last line and every link, before returning it.

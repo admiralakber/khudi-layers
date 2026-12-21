@@ -65,6 +65,23 @@ class Specimens(unittest.TestCase):
         self.assertIn("•",output)
         self.assertIn("◦",output)
 
+    def test_explicit_typesetting(self):
+        def run(doc, *flags):
+            return subprocess.run([sys.executable, tc.__file__, *flags], input=json.dumps(doc),
+                                  text=True, capture_output=True)
+        prose = ["First light.", "Bring a torch."]
+        for doc in (prose, {"original":"First light. Bring a torch.", "blocks":prose},
+                    [{"emphasis":"عربی"}], [{"text":"Already “quoted”."}]):
+            r = run(doc, "--typeset", "--check")
+            self.assertEqual(r.returncode, 2)
+            self.assertEqual(r.stdout, "")
+            self.assertIn("No visible treatment", r.stderr)
+        self.assertEqual(run(prose).stdout, "First light.\n\nBring a torch.")
+        self.assertEqual(run([{"heading":"First light."}], "--typeset").stdout, "𝗙𝗶𝗿𝘀𝘁 𝗹𝗶𝗴𝗵𝘁.")
+        self.assertEqual(run([{"heading":"عربی"}], "--typeset", "--style", "notebook").stdout, "「 عربی 」")
+        self.assertEqual(run([{"list":prose}], "--typeset").returncode, 0)
+        self.assertEqual(run({"original":"  A", "blocks":[]}, "--layout", "plain").stdout, "  A")
+
     def test_original(self):
         original = "  Hello!\r\n\r\ne\u0301 🐈\n"
         doc = {"original":original,"blocks":[{"heading":"Hello!"}]}

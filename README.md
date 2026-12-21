@@ -38,6 +38,15 @@ update typecraft` to get changes or `khudi layer remove typecraft` to
 uninstall. Formatting and publishing are separate decisions. The tool
 returns text and never connects to a social network.
 
+## Calling the skill
+
+In Codex, select `$typecraft` or ask “Use Typecraft on this post”.
+That asks for visible typography. You can request a plain version too.
+For a draft, the skill uses `khudi run typecraft --typeset --check`.
+The first option rejects a render identical to plain blocks apart from
+spacing. The second reports lengths. Use ordinary rendering without
+`--typeset` for literal text.
+
 ## First impressions
 
 ~~~text

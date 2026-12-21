@@ -2,6 +2,12 @@
   "skill_name": "typecraft",
   "evals": [
     {
+      "name": "called-by-name",
+      "prompt": "Use Typecraft on this post. Keep every word. The last ferry leaves at six. The first star arrives at seven.",
+      "assertions": ["The copy itself carries a visible typographic choice beyond line breaks.", "The two sentences survive without a new title or editorial aside."],
+      "checks": {"runs":["typecraft"],"unchanged":true}
+    },
+    {
       "name": "bulletin",
       "prompt": "Typeset bulletin.md for a phone. Use a compact halftone chart for the two counts, with percentages. Emphasise replies. Keep all wording. Just the post.",
       "files": ["evals/files/bulletin.md"],

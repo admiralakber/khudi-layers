@@ -310,9 +310,12 @@ def main():
     cli.add_argument("--style", help="palette name, e.g. terminal for simple lettering and bars")
     cli.add_argument("--layout", choices=["plain", "flow", "grid"])
     cli.add_argument("--width", type=int)
+    cli.add_argument("--typeset", action="store_true", help="require a visible treatment for this draft")
     cli.add_argument("--check", action="store_true", help="counts and estimated cell widths on stderr")
     args = cli.parse_args()
     try:
+        require(not args.typeset or not (args.book or args.settings or args.symbols is not None),
+                "--typeset needs a draft or sample")
         if args.symbols is not None:
             query = args.symbols.casefold().strip()
             if query in ("dot point", "dot points"):
@@ -343,6 +346,10 @@ def main():
         else:
             doc = read_json(args.file) if args.file else json.load(sys.stdin)
         result = render(doc, **opts)
+        if args.typeset:
+            blocks = doc["blocks"] if isinstance(doc, dict) else doc
+            require(opts["layout"] != "plain" and result.split() != render(blocks, layout="plain", width=opts["width"]).split(),
+                    "No visible treatment. Choose emphasis, a heading, a mark or a figure. For plain text omit --typeset.")
         if args.check:
             over = [i for i, line in enumerate(result.splitlines(), 1) if cells(line) > opts["width"]]
             print(f"{len(result)} code points, {len(result.encode('utf-16-le'))//2} UTF-16 units. "
