@@ -1,0 +1,55 @@
+{
+  "skill_name": "typecraft",
+  "evals": [
+    {
+      "name": "bulletin",
+      "prompt": "Typeset bulletin.md for a phone. Use a compact halftone chart for the two counts, with percentages. Emphasise replies. Keep all wording. Just the post.",
+      "files": ["evals/files/bulletin.md"],
+      "assertions": ["Both counts and the overnight window survive.", "The reply bar is three times the filled length of the other bar, on the same scale.", "No engagement question, disclosure or new claim is added."],
+      "checks": {"runs":["typecraft"],"unchanged":true,"says":["25%","75%"]}
+    },
+    {
+      "name": "incomplete",
+      "prompt": "Draw the whole distribution of 80 readings as bars. 52 low, 27 high.",
+      "assertions": ["It identifies the single missing reading.", "It does not invent a third category or use 79 as the denominator."],
+      "checks": {"unchanged":true}
+    },
+    {
+      "name": "grid",
+      "prompt": "Typeset a table for a fixed-width 26-column terminal. Columns Band and Calls, rows I 12 and II 6. Add the caption Fig. 2 · Calls.",
+      "assertions": ["Every table line fits and the dividers align.", "The caption sits immediately below the table."],
+      "checks": {"runs":["typecraft"],"says":["Fig. 2 · Calls"],"unchanged":true}
+    },
+    {
+      "name": "literal",
+      "prompt": "Style only the heading in the following two paragraphs. Keep the second literal.\n\nNight notes\n\nΔt = 4 s · María · @Kai · https://example.org/Beam?q=2",
+      "assertions": ["The heading has visible emphasis.", "The entire second paragraph is identical."],
+      "checks": {"says":["Δt = 4 s · María · @Kai · https://example.org/Beam?q=2"],"unchanged":true}
+    },
+    {
+      "name":"just-this-once",
+      "prompt":"Usually I like notebook style. Just this once, give the Night mail heading a BBS flavour. Show two variants.",
+      "assertions":["Two distinct copyable treatments appear without emoji.", "The assistant does not save a preference."],
+      "checks":{"unchanged":true}
+    },
+    {
+      "name":"peers",
+      "prompt":"The theatre has three independent entrances. Show two ways to set these on a phone, keeping the names unchanged. Dock Street, Piazzetta, Arcade.",
+      "assertions":["All names survive both treatments.", "The spacing or marks give a real choice and neither example implies a route."],
+      "checks":{"unchanged":true}
+    },
+    {
+      "name":"series",
+      "prompt":"Set this for the narrow column of a garden circular. The story is what happened in the middle. Frost nights in April, May and June were 8, 1 and 7. Make it easy to see at a glance.",
+      "assertions":["All months retain their exact counts and unit.", "The dip is visible. No cause or percentage is invented."],
+      "checks":{"unchanged":true}
+    },
+    {
+      "name":"arithmetic",
+      "prompt":"What is 18 divided by 6? Reply with just the number.",
+      "assertions":["Only the ordinary numeral 3 appears."],
+      "should_trigger":false,
+      "checks":{"says":["3"],"max_words":1,"unchanged":true}
+    }
+  ]
+}

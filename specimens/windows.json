@@ -1,0 +1,6 @@
+[
+  {"heading":"Who wrote something?"},
+  "Share of 20 members active in each lookback window. Contributions in brackets.",
+  {"timeline":[["7d",4,12],["30d",9,38],["90d",14,96]],"people":20},
+  "Windows overlap."
+]

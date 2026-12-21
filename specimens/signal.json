@@ -1,0 +1,8 @@
+[
+  {"heading":"The listening post"},
+  {"art":"░▒▓█▓▒░     ░▒▓█▓▒░\n   ┌─┐         ┌─┐\n ┌─┘ └─┐     ┌─┘ └─┐\n─┘     └─────┘     └─","alt":"Two pulses, separated by silence."},
+  {"table":[["Band","Dusk","Dawn"],["I","12","7"],["II","4","8"],["III","2","5"]],"caption":"Tab. 1 · Calls received"},
+  {"spark":[2,4,2,3,8,5,3,1],"caption":"Fig. 1 · Calls per hour"},
+  {"tree":["Receiver",["Filter","Detector",["Log",["Archive"]]]]},
+  {"math":"P = E ∕ Δt\n12 J ∕ 4 s = 3 W"}
+]
