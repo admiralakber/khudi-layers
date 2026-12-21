@@ -15,7 +15,7 @@ request for styling is needed. Honour an explicit request for plain text.
 1. Read for the point. Choose a little typography that carries meaning, such
    as one line in emphasis, an attached note, a list of peers or a figure.
    For a short piece a single well-placed accent may be enough. Leave the
-   body quiet. Avoid emoji and invisible padding.
+   body quiet. Avoid emoji. Never use invisible padding for alignment.
 2. Run `khudi run typecraft --typeset --check` with semantic blocks on stdin.
    An array of ordinary strings is a passthrough. Mark the actual words to
    treat, for example `[{"emphasis":"Doors open at dusk."},"Bring a torch."]`.
@@ -51,6 +51,17 @@ Deliver literal characters with natural line breaks. Leave out
 Markdown fences and asterisks. Keep each alternative in its own copyable
 block. For formatting only, compare the result with the supplied text,
 including the last line and every link, before returning it.
+
+**LinkedIn posts and comments.** An editor can discard empty lines on paste.
+For the final LinkedIn copy, add `--linkedin` to the render command. It puts
+one zero-width space (U+200B) on each empty line between paragraphs. Single
+breaks inside lists and diagrams stay single. Copy stdout verbatim. If you
+offer copy buttons, label this one “Copy for LinkedIn” and keep “Copy plain”
+free of added characters. Explain the extra spaces outside the copy.
+
+If the author only wants to restore lost gaps, pass the existing text as one
+literal block to `khudi run typecraft --linkedin --check`. Skip `--typeset` for
+this repair. Keep the original, plain copies and other destinations untouched.
 
 ## Art direction
 

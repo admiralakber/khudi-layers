@@ -2,6 +2,12 @@
   "skill_name": "typecraft",
   "evals": [
     {
+      "name": "linkedin-spacing",
+      "prompt": "The blank line in my LinkedIn comment disappears when I paste. Give me a copy that keeps the gap. Keep my words and the two list items exactly as they are.\n\nChoose a session.\n\n◦ Saturday morning\n◦ Sunday evening",
+      "assertions": ["The copy preserves the paragraph gap without a visible separator.", "The two list items sit on consecutive lines, with their wording and marks intact."],
+      "checks": {"runs":["typecraft"],"unchanged":true,"says":["Choose a session.\n\u200b\n◦ Saturday morning\n◦ Sunday evening"]}
+    },
+    {
       "name": "called-by-name",
       "prompt": "Use Typecraft on this post. Keep every word. The last ferry leaves at six. The first star arrives at seven.",
       "assertions": ["The copy itself carries a visible typographic choice beyond line breaks.", "The two sentences survive without a new title or editorial aside."],

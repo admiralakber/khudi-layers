@@ -47,6 +47,20 @@ The first option rejects a render identical to plain blocks apart from
 spacing. The second reports lengths. Use ordinary rendering without
 `--typeset` for literal text.
 
+## Keep paragraph breaks on LinkedIn
+
+Try “Give me a LinkedIn copy of this post. Keep the blank lines when I paste.”
+The same trick works for a first comment.
+
+~~~sh
+khudi run typecraft --sample night --typeset --linkedin --check
+~~~
+
+Some editors discard empty lines on paste. `--linkedin` puts one zero-width
+space (U+200B) on each empty line in the copy. The extra characters count
+towards the length. Lines within a list or diagram stay together. Omit the
+flag for ordinary text. Check the spacing in the composer before posting.
+
 ## First impressions
 
 ~~~text

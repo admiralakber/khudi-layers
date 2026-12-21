@@ -82,6 +82,23 @@ class Specimens(unittest.TestCase):
         self.assertEqual(run([{"list":prose}], "--typeset").returncode, 0)
         self.assertEqual(run({"original":"  A", "blocks":[]}, "--layout", "plain").stdout, "  A")
 
+    def test_linkedin_copy(self):
+        def copy(doc, *flags):
+            return subprocess.run([sys.executable, tc.__file__, "--linkedin", *flags],
+                                  input=json.dumps(doc), text=True, capture_output=True)
+
+        doc = [{"heading":"Dusk"}, {"list":["North","South"]}, "https://example.org/sky"]
+        original = tc.render(doc)
+        result = copy(doc, "--typeset", "--check")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "𝗗𝘂𝘀𝗸\n\u200b\n◦ North\n◦ South\n\u200b\nhttps://example.org/sky")
+        self.assertIn(f"{len(original)+2} code points", result.stderr)
+        self.assertEqual(result.stdout.replace("\u200b", ""), original)
+        self.assertEqual(copy([result.stdout]).stdout, result.stdout)
+        self.assertEqual(copy(["A\n\n\nB\n"]).stdout, "A\n\u200b\n\u200b\nB\n")
+        self.assertEqual(copy(["A", "B"], "--typeset").returncode, 2)
+        self.assertEqual(copy(["A", "B"], "--layout", "plain").returncode, 2)
+
     def test_original(self):
         original = "  Hello!\r\n\r\ne\u0301 🐈\n"
         doc = {"original":original,"blocks":[{"heading":"Hello!"}]}
